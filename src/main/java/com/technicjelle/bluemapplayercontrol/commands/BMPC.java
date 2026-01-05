@@ -49,19 +49,19 @@ public class BMPC implements CommandExecutor, TabCompleter {
 				}
 			} else {
 				if (args.length == 0) {
-					sender.sendMessage(ChatColor.RED + "You must be a player to hide yourself");
+					sender.sendMessage(ChatColor.RED + "Вы должны быть игроком, чтобы скрыть себя");
 					return true;
 				}
 			}
 
 			// === OTHER ===
 			if (!othersAllowed(sender)) {
-				sender.sendMessage(ChatColor.RED + "You are don't have permission to change the visibility of others");
+				sender.sendMessage(ChatColor.RED + "У вас недостаточно прав.");
 			} else {
 				String targetName = args[args.length - 1];
 				List<Entity> targets = Bukkit.selectEntities(sender, targetName);
 				if (targets.isEmpty()) {
-					sender.sendMessage(ChatColor.YELLOW + "Player \"" + targetName + "\" not found");
+					sender.sendMessage(ChatColor.YELLOW + "Игрок \"" + targetName + "\" не найден");
 					return true;
 				}
 				for (Entity target : targets) {
@@ -88,22 +88,22 @@ public class BMPC implements CommandExecutor, TabCompleter {
 
 	private static void showSelf(BlueMapAPI blueMapAPI, CommandSender sender, UUID senderUUID) {
 		blueMapAPI.getWebApp().setPlayerVisibility(senderUUID, true);
-		sender.sendMessage("You are now " + ChatColor.AQUA + "visible" + ChatColor.RESET + " on the map");
+		sender.sendMessage("ᯄ Теперь вас " + ChatColor.AQUA + "видно" + ChatColor.RESET + " на карте");
 	}
 
 	private static void hideSelf(BlueMapAPI blueMapAPI, CommandSender sender, UUID senderUUID) {
 		blueMapAPI.getWebApp().setPlayerVisibility(senderUUID, false);
-		sender.sendMessage("You are now " + ChatColor.GOLD + "invisible" + ChatColor.RESET + " on the map");
+		sender.sendMessage("ᯁ Теперь вы " + ChatColor.GOLD + "скрыты" + ChatColor.RESET + " на карте");
 	}
 
 	private static void showOther(BlueMapAPI api, @NotNull CommandSender sender, Player targetPlayer) {
 		api.getWebApp().setPlayerVisibility(targetPlayer.getUniqueId(), true);
-		sender.sendMessage(targetPlayer.getDisplayName() + " is now " + ChatColor.AQUA + "visible" + ChatColor.RESET + " on the map");
+		sender.sendMessage(targetPlayer.getDisplayName() + " сейчас " + ChatColor.AQUA + "виден" + ChatColor.RESET + " на карте");
 	}
 
 	private static void hideOther(BlueMapAPI api, @NotNull CommandSender sender, Player targetPlayer) {
 		api.getWebApp().setPlayerVisibility(targetPlayer.getUniqueId(), false);
-		sender.sendMessage(targetPlayer.getDisplayName() + " is now " + ChatColor.GOLD + "invisible" + ChatColor.RESET + " on the map");
+		sender.sendMessage(targetPlayer.getDisplayName() + " сейчас " + ChatColor.GOLD + "скрыт" + ChatColor.RESET + " на карте");
 	}
 
 	@Override
