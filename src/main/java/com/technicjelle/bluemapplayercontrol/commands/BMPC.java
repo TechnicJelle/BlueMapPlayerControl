@@ -56,7 +56,7 @@ public class BMPC implements CommandExecutor, TabCompleter {
 
 			// === OTHER ===
 			if (!othersAllowed(sender)) {
-				sender.sendMessage(ChatColor.RED + "You are don't have permission to change the visibility of others");
+				sender.sendMessage(ChatColor.RED + "You areы don't have permission to change the visibility of others");
 			} else {
 				String targetName = args[args.length - 1];
 				List<Entity> targets = Bukkit.selectEntities(sender, targetName);
